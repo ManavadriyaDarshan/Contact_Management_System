@@ -35,6 +35,44 @@ public class ContactManager {
         }
     }
 
+    // Search contacts
+    public void searchContacts(String searchType, String searchTerm) {
+        searchTerm = searchTerm.toLowerCase();
+        int count = 0;
+
+        System.out.println("\nSearch Results:");
+        for (Contact contact : contacts.values()) {
+            String firstName = contact.getFirstName().toLowerCase();
+            String lastName = contact.getLastName().toLowerCase();
+            String phoneNumber = contact.getPhoneNumber();
+
+            boolean match = false;
+
+            switch (searchType.toLowerCase()) {
+                case "first":
+                    match = firstName.startsWith(searchTerm);
+                    break;
+                case "last":
+                    match = lastName.startsWith(searchTerm);
+                    break;
+                case "phone":
+                    match = phoneNumber.contains(searchTerm);
+                    break;
+                default:
+                    System.out.println("Invalid search type.");
+                    return;
+            }
+
+            if (match) {
+                System.out.println(contact);
+                count++;
+            }
+        }
+
+        System.out.println("Total contacts found: " + count);
+        if (count == 0) System.out.println("No matching contacts found.");
+    }
+
     // Display all contacts
     public void showAllContacts() {
         if (contacts.isEmpty()) {
