@@ -25,6 +25,16 @@ public class ContactManager {
         }
     }
 
+    // Delete a contact
+    public void deleteContact(String phoneNumber) {
+        if (contacts.containsKey(phoneNumber)) {
+            contacts.remove(phoneNumber);
+            System.out.println("Contact deleted successfully.");
+        } else {
+            System.out.println("No contact found with phone number: " + phoneNumber);
+        }
+    }
+
     // Display all contacts
     public void showAllContacts() {
         if (contacts.isEmpty()) {

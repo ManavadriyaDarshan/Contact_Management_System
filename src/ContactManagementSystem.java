@@ -9,7 +9,8 @@ public class ContactManagementSystem {
             System.out.println("\n--- Contact Management System ---");
             System.out.println("1. Add/Update Contact");
             System.out.println("2. Show All Contacts");
-            System.out.println("3. Exit");
+            System.out.println("3. Delete Contact");
+            System.out.println("4. Exit");
             System.out.print("Enter choice: ");
 
             int choice = sc.nextInt();
@@ -23,7 +24,6 @@ public class ContactManagementSystem {
                     String lastName = sc.nextLine();
                     System.out.print("Enter phone number (+countrycodeXXXXXXXXXX): ");
                     String phoneNumber = sc.nextLine();
-
                     manager.addOrUpdateContact(firstName, lastName, phoneNumber);
                     break;
 
@@ -32,6 +32,12 @@ public class ContactManagementSystem {
                     break;
 
                 case 3:
+                    System.out.print("Enter phone number to delete (+countrycodeXXXXXXXXXX): ");
+                    String deletePhone = sc.nextLine();
+                    manager.deleteContact(deletePhone);
+                    break;
+
+                case 4:
                     System.out.println("Exiting...");
                     sc.close();
                     return;
